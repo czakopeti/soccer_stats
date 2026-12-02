@@ -102,11 +102,22 @@ class ValueModelTest(unittest.TestCase):
         got = {(r[cols.index("h")], r[cols.index("a")]): dict(zip(cols, r)) for r in out["season"]}
         self.assertEqual(set(got), {("A", "B"), ("C", "D"), ("B", "C")})  # the unmarked draw and the next match too
         ab = got[("A", "B")]
-        self.assertEqual((ab["ha"], ab["nh"], ab["o25"], ab["marks"], ab["hs"], ab["as"]), ([0.3, 0.31, 0.39], [0.25, 0.3, 0.45], 0.52, "R·1", 2, 0))
+        self.assertEqual((ab["ha"], ab["nh"], ab["o25"], ab["marks"], ab["hs"], ab["as"]), ([0.3, 0.31, 0.39], [0.25, 0.3, 0.45], 0.52, "R·1 A·2", 2, 0))
         self.assertEqual((got[("C", "D")]["nh"], got[("C", "D")]["marks"]), (None, ""))
         self.assertIsNone(got[("B", "C")]["hs"])
-        # Rule R still sees only the home-advantage chances.
-        self.assertEqual([h["rule"] for h in out["history"]], ["R"])
+        # Rule R reads the home-advantage chances, rule A the ones without.
+        self.assertEqual([h["rule"] for h in out["history"]], ["R", "A"])
+        self.assertEqual(out["history"][1]["fair"], round(1 / 0.45, 3))
+
+    def test_away_underdog_rule(self):
+        r = {"A": {"kind": "away_dog", "min_odds": 3.0, "min_value": 0.05, "max_fair_odds": 5.0, "paid_at": "average"}}
+        m = lambda avg, a: [k["rule"] + k["side"] for k in value.marks(None, avg, r, nh=[0.4, 0.3, a])]  # noqa: E731
+        self.assertEqual(m([2.0, 3.5, 4.2], 1 / 4.0), ["A2"])     # 4.20 / 4.00 = +5%
+        self.assertEqual(m([2.0, 3.5, 4.19], 1 / 4.0), [])        # just under 5%
+        self.assertEqual(m([2.0, 3.5, 2.99], 1 / 2.5), [])        # under 3.00
+        self.assertEqual(m([3.2, 3.5, 3.1], 1 / 2.5), [])         # away is not the underdog
+        self.assertEqual(m([1.3, 6.0, 9.0], 1 / 5.01), [])        # fair odds above 5.00
+        self.assertEqual(m([1.3, 6.0, 9.0], 1 / 5.0), ["A2"])
 
     def test_bookmaker_prices_are_keyed_by_our_names(self):
         import tempfile
