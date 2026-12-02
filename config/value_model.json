@@ -76,6 +76,15 @@
       "paid_at": "average",
       "what": "Our xG model with home advantage (the fair-odds pages) sees an edge of at least 10% on the away side against the average price, and the home price is below 4.00: bet the home side. That model rates home sides too low this season, so its away 'edges' have pointed the wrong way.",
       "found_text": "Found on this season's matches up to 2 November: 54 bets, +14.8 units (+27.3%), up in all five leagues. It has not been checked on any other season, so treat it as a test."
+    },
+    "A": {
+      "kind": "away_dog",
+      "min_odds": 3.0,
+      "min_value": 0.05,
+      "max_fair_odds": 5.0,
+      "paid_at": "average",
+      "what": "Away underdog: the average away price is above the home price and at least 3.00, our main fair odds for the away win (the xG model without home advantage, as on the Fair odds page) are at most 5.00, and the average price is at least 5% above them: bet the away side.",
+      "found_text": "Found on this season's matches up to 30 November, with the Fair odds Excel: 131 bets, +30.0 units (+22.9%). It was picked from many combinations tried on the same matches and has not been checked on any other season, so treat it as a test."
     }
   },
   "divisions": {

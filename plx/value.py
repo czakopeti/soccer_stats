@@ -136,29 +136,33 @@ def elo_chances(d: float, model: dict) -> list[float]:
 
 
 def marks(p: list[float] | None, avg: list[float], rules: dict, elo: list[float] | None = None,
-          ha: list[float] | None = None) -> list[dict]:
+          ha: list[float] | None = None, nh: list[float] | None = None) -> list[dict]:
     """Picks on the home (1) or away (2) side.
 
     p: the shots-and-form chances (None when a side has too few matches).
     ha: our xG model with home advantage (the fair-odds pages), for the reverse rule:
     when it sees an edge on the away side, the home side is bet instead.
+    nh: the same xG model without home advantage (the main fair odds), for the away-underdog rule,
+    read as the Fair odds page and its Excel show it: fair odds rounded to two decimals.
     """
     out = []
     q = market(avg)
     for name, r in rules.items():
-        if r.get("kind") != "reverse":
-            continue
-        if ha is None:
-            continue
-        edge = ha[2] * avg[2] - 1
-        if edge >= r["min_away_edge"] and avg[0] < r["max_home_odds"]:
-            out.append({"rule": name, "side": "1", "edge": round(edge, 4)})
+        if r.get("kind") == "reverse" and ha is not None:
+            edge = ha[2] * avg[2] - 1
+            if edge >= r["min_away_edge"] and avg[0] < r["max_home_odds"]:
+                out.append({"rule": name, "side": "1", "edge": round(edge, 4)})
+        elif r.get("kind") == "away_dog" and nh is not None and nh[2] > 0:
+            fo = round(1 / nh[2], 2)
+            value = avg[2] / fo - 1
+            if avg[2] > avg[0] and avg[2] >= r["min_odds"] and fo <= r["max_fair_odds"] and value >= r["min_value"] - 1e-9:
+                out.append({"rule": name, "side": "2", "edge": round(value, 4)})
     if p is None:
         return out
     for i, side in ((0, "1"), (2, "2")):
         edge = p[i] * avg[i] - 1
         for name, r in rules.items():
-            if r.get("kind") == "reverse":
+            if r.get("kind") in ("reverse", "away_dog"):
                 continue
             if edge < r["min_edge"]:
                 continue
@@ -244,7 +248,8 @@ def score_league(season_rows: list[dict], fixtures: list[dict], label: str, mode
             full = (ha or {}).get((h, a))
             hp = full[:3] if full else None
             e = elo_chances(elo.diff(h, a), model) if elo else None
-            mk = marks(p, avg, rules, e, hp)
+            nh = full[3:6] if full and len(full) >= 6 and None not in full[3:6] else None
+            mk = marks(p, avg, rules, e, hp, nh)
             hg, ag = _num(r.get("FTHG")), _num(r.get("FTAG"))
             if hg is None or ag is None:
                 continue
@@ -255,7 +260,8 @@ def score_league(season_rows: list[dict], fixtures: list[dict], label: str, mode
             for k in mk:
                 idx = 0 if k["side"] == "1" else 2
                 price = avg[idx] if rules[k["rule"]]["paid_at"] == "average" else (best[idx] or avg[idx])
-                ours = hp if rules[k["rule"]].get("kind") == "reverse" else p
+                kind = rules[k["rule"]].get("kind")
+                ours = hp if kind == "reverse" else nh if kind == "away_dog" else p
                 history.append({"lg": label, "t": _iso(t), "h": h, "a": a, "rule": k["rule"], "side": k["side"],
                                 "edge": k["edge"], "fair": round(1 / ours[idx], 3), "price": price, "avg": avg[idx],
                                 "hs": int(hg), "as": int(ag), "won": res == k["side"],
@@ -278,8 +284,11 @@ def score_league(season_rows: list[dict], fixtures: list[dict], label: str, mode
         x = form.inputs(h, a, model["min_matches"]) if row["avg"] else None
         full = (ha or {}).get((h, a))
         hp = full[:3] if full else None
+        nh = full[3:6] if full and len(full) >= 6 and None not in full[3:6] else None
         if hp:
             row["ha"] = [round(v, 4) for v in hp]
+        if nh:
+            row["nh"] = [round(v, 4) for v in nh]
         if row["avg"]:
             p = chances(row["avg"], x, model) if x is not None else None
             e = elo_chances(elo.diff(h, a), model) if elo else None
@@ -288,7 +297,7 @@ def score_league(season_rows: list[dict], fixtures: list[dict], label: str, mode
                 row["edge"] = [round(p[0] * row["avg"][0] - 1, 4), round(p[2] * row["avg"][2] - 1, 4)]
             if e:
                 row["elo"] = [round(v, 4) for v in e]
-            row["marks"] = marks(p, row["avg"], rules, e, hp)
+            row["marks"] = marks(p, row["avg"], rules, e, hp, nh)
             season.append(season_row(label, t, h, a, row["avg"], best, full, p, e, x, row["marks"]))
         upcoming.append(row)
     upcoming.sort(key=lambda m: m["t"])
