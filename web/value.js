@@ -61,10 +61,10 @@ const COLUMN_NOTES = [
   ["Best odds 1 · X · 2", "The best price on offer at the same time."],
   ["Bookmaker % 1 · X · 2", "The chances in the average prices with the margin taken out."],
   ["xG fair odds 1 · X · 2", "Our xG model, without home advantage: the main fair odds on the Premier League and Fair odds pages. Played matches use the prediction made before their round."],
-  ["xG fair odds with home adv. 1 · X · 2", "The same model with home advantage put back in (rule R uses these)."],
+  ["xG fair odds with home adv. 1 · X · 2", "The same model with home advantage put back in."],
   ["Gap (points) 1 · X · 2", "Our chance with home advantage minus the bookmakers', in percentage points."],
   ["xG over 2.5 %", "Our chance of three or more goals."],
-  ["Shots-and-form fair odds 1 · X · 2", "The bookmaker average shifted by recent shots and form (rule C). Empty: one side had played fewer than five league matches."],
+  ["Shots-and-form fair odds 1 · X · 2", "The bookmaker average shifted by recent shots and form (an earlier rule's model). Empty: one side had played fewer than five league matches."],
   ["Shots-and-form edge 1 / 2 %", "Shots-and-form chance × average price − 1, for the home and the away win."],
   ["Elo % 1 · X · 2", "The chances from Elo ratings, which only see results."],
   ["Shots on target diff (last 8)", "Home side's shots on target for minus against, average of its last 8 league matches, minus the same for the away side. The other three inputs work the same way."],
@@ -103,7 +103,7 @@ function render() {
   app.innerHTML = `
   <section class="sec" style="padding-top:18px"><span class="kicker">PL X-ray · ${esc(D.season)}</span>
     <h2 style="font-family:var(--f-display);font-weight:900;font-size:clamp(34px,8vw,64px);line-height:.95;text-transform:uppercase;margin-top:6px">Value picks</h2>
-    <p class="note" style="margin-top:8px">The bookmakers price recent results a little too strongly and recent shots a little too weakly. We start from their average price, with the margin taken out, and shift it by each side's last eight league matches: shots on target, shots, goals, and points from the last five. Edge is our chance × the average price − 1. A second check uses Elo, which only sees results: when Elo rates a side higher than the bookmakers do, the bookmakers have usually seen something Elo has not, so a pick needs Elo to rate it no higher. Only home and away wins are marked. <a href="index.html" style="color:var(--ink)">Premier League</a> · <a href="odds.html" style="color:var(--ink)">Fair odds</a></p>
+    <p class="note" style="margin-top:8px">One rule, A: back the away underdog when the bookmakers' average price beats our main fair odds from the Fair odds page (the xG model without home advantage). Value is the average away price ÷ our fair odds − 1. The rule was picked on this season's results, so the record from 2 December is the real test. <a href="index.html" style="color:var(--ink)">Premier League</a> · <a href="odds.html" style="color:var(--ink)">Fair odds</a></p>
     ${D.season_file ? `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px">${xlBtn()}<span class="note">All five leagues from the first round: bookmaker prices, our odds, the rules' marks and results, plus every pick.</span></div>` : ""}</section>
   <section class="sec"><h3 class="kicker">${KEYS.length === 1 ? "The rule" : "The rules"}</h3>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
@@ -115,17 +115,16 @@ function render() {
       <p class="note" style="margin-top:6px">From ${dayOf((D.tracking || {})[k] || D.tracking_from)}, the real test: ${line(D.summary[k].test)}.</p>
       <p class="note" style="margin-top:6px">This season so far: ${line(D.summary[k].season)}.</p></div>`).join("")}
     </div>
-    <p class="note">${esc(D.model.trained_on)} ${esc(D.model.checked_on)} A season of a few dozen bets can easily end in the red even if the rule works; judge it over hundreds. Your bookmaker may pay less than the average: a pick only holds if your price is at least our fair odds × (1 + the rule's edge).</p></section>
+    <p class="note">A season of a few dozen bets can easily end in the red even if the rule works; judge it over hundreds. Your bookmaker's price can differ from the average: the pick still holds if your away price is at least 3.00 and at least our fair away odds × 1.05.</p></section>
   <section class="sec"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 class="kicker" style="margin:0">Next matches</h3>
     <span class="note">${nMarked} marked of ${D.upcoming.length}</span>
     <label class="note" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="only" ${S.only ? "checked" : ""}> Only marked</label></div>
-    <div class="panel"><div class="tw"><table class="probs"><thead><tr><th class="l">Match</th><th>Average 1 · X · 2</th><th>Our odds 1 · X · 2</th><th>Edge 1 / 2</th><th>xG odds 1 · X · 2</th><th>xG edge on 2</th><th>Fair odds 2 · value</th><th>Mark</th></tr></thead><tbody>
+    <div class="panel"><div class="tw"><table class="probs"><thead><tr><th class="l">Match</th><th>Average 1 · X · 2</th><th>Our fair odds 1 · X · 2</th><th>Value on 2</th><th>Mark</th></tr></thead><tbody>
     ${up.map((m) => `<tr${m.marks && m.marks.length ? ' style="background:var(--panel2)"' : ""}><td class="l"><span class="note" style="display:block">${esc(m.lg)} · ${esc(when(m.t))}</span><b>${esc(m.h)}</b> – <b>${esc(m.a)}</b></td>
-      <td class="mono">${m.avg ? m.avg.map(o2).join(" · ") : "–"}</td><td class="mono">${m.p ? m.p.map(fair).join(" · ") : "–"}</td>
-      <td class="mono">${m.edge ? pct(m.edge[0]) + " / " + pct(m.edge[1]) : "–"}</td>
-      <td class="mono">${m.ha ? m.ha.map(fair).join(" · ") : "–"}</td><td class="mono">${m.ha && m.avg ? pct(m.ha[2] * m.avg[2] - 1) : "–"}</td><td class="mono">${m.nh && m.avg ? fair(m.nh[2]) + " · " + pct(m.avg[2] / (Math.round(100 / m.nh[2]) / 100) - 1) : "–"}</td><td class="mono" style="white-space:nowrap">${mark(m)}</td></tr>`).join("") || `<tr><td class="l" colspan="8">${D.upcoming.length ? "No match is marked." : "Prices for the next matches are not out yet. They usually appear on Tuesday for midweek games and on Friday for the weekend."}</td></tr>`}
+      <td class="mono">${m.avg ? m.avg.map(o2).join(" · ") : "–"}</td><td class="mono">${m.nh ? m.nh.map(fair).join(" · ") : "–"}</td>
+      <td class="mono">${m.nh && m.avg ? pct(m.avg[2] / (Math.round(100 / m.nh[2]) / 100) - 1) : "–"}</td><td class="mono" style="white-space:nowrap">${mark(m)}</td></tr>`).join("") || `<tr><td class="l" colspan="5">${D.upcoming.length ? "No match is marked." : "Prices for the next matches are not out yet. They usually appear on Tuesday for midweek games and on Friday for the weekend."}</td></tr>`}
     </tbody></table></div></div>
-    <p class="note">Mark: the rule and the side, 1 = home win, 2 = away win. "Our odds" is the shots-and-form model (rule C); "–" there: one side has played fewer than five league matches this season. "xG odds" are the home-advantage fair odds from the Premier League and Fair odds pages (rule R); a big edge on the away side there marks the home side. "Fair odds 2" is the main fair odds for the away win from the Fair odds page, without home advantage, and value is the average away price ÷ those odds − 1 (rule A).</p></section>
+    <p class="note">Mark: A · 2 = rule A backs the away win. It needs all four: the away price above the home price, the away price at least 3.00, our fair away odds at most 5.00, and value at least 5%. Our fair odds are the main ones on the Premier League and Fair odds pages, without home advantage.</p></section>
   <section class="sec"><h3 class="kicker">Every pick so far</h3>
     ${hist.length ? `<div class="panel"><div class="tw"><table class="probs"><thead><tr><th class="l">Match</th><th>Pick</th><th>Our odds</th><th>Price</th><th>Result</th><th>Profit</th><th>Running</th></tr></thead><tbody>
     ${hist.map((h) => `<tr><td class="l"><span class="note" style="display:block">${esc(h.lg)} · ${esc(when(h.t))}${h.t.slice(0, 10) >= ((D.tracking || {})[h.rule] || D.tracking_from) ? " · test" : ""}</span><b>${esc(h.h)}</b> – <b>${esc(h.a)}</b></td>

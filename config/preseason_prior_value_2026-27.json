@@ -126,8 +126,7 @@
  },
  "elo_start_why": "Elo ratings at the end of the previous season, replayed from 2000/01 league results with the method in config/value_model.json. newcomer: the starting rating for a club that has never played in that league.",
  "tracking_from_rules": {
-  "R": "2026-11-03",
   "A": "2026-12-02"
  },
- "tracking_from_rules_why": "Rule R was picked on this season's results up to 2 November, so its real test starts the day after. Rule A was picked on results up to 30 November and fixed on 2 December, before that day's matches."
+ "tracking_from_rules_why": "Rule A was picked on results up to 30 November and fixed on 2 December, before that day's matches."
 }

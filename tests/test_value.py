@@ -16,6 +16,10 @@ def _rows(text):
     return list(csv.DictReader(io.StringIO(HEAD + "\n" + text.strip() + "\n")))
 
 
+# Rules C and R are off the page but their code stays, so they are tested with their old settings.
+ALL_RULES = {**MODEL["retired_rules"], **MODEL["rules"]}
+MODEL_ALL = {**MODEL, "rules": ALL_RULES}
+
 class ValueModelTest(unittest.TestCase):
     def test_chances_add_up_and_follow_shots(self):
         avg = [2.5, 3.4, 2.9]
@@ -32,10 +36,10 @@ class ValueModelTest(unittest.TestCase):
         q = value.market(avg)
         lower = [q[0] - 0.02, q[1], q[2] + 0.02]
         higher = [q[0] + 0.02, q[1], q[2] - 0.02]
-        self.assertEqual([(k["rule"], k["side"]) for k in value.marks(p, avg, MODEL["rules"], lower)], [("C", "1")])
-        self.assertEqual(value.marks(p, avg, MODEL["rules"], higher), [])  # Elo rates the home side above the market
-        self.assertEqual(value.marks(p, avg, MODEL["rules"], None), [])  # no Elo, no pick
-        self.assertEqual(value.marks([0.33, 0.30, 0.37], avg, MODEL["rules"], lower), [])  # edge below 5%
+        self.assertEqual([(k["rule"], k["side"]) for k in value.marks(p, avg, ALL_RULES, lower)], [("C", "1")])
+        self.assertEqual(value.marks(p, avg, ALL_RULES, higher), [])  # Elo rates the home side above the market
+        self.assertEqual(value.marks(p, avg, ALL_RULES, None), [])  # no Elo, no pick
+        self.assertEqual(value.marks([0.33, 0.30, 0.37], avg, ALL_RULES, lower), [])  # edge below 5%
 
     def test_elo_method(self):
         elo = value.Elo({"newcomer": 1500, "teams": {"X": 1600, "Y": 1500}}, MODEL)
@@ -64,7 +68,7 @@ class ValueModelTest(unittest.TestCase):
         lines.append("E0,05/09/2026,15:00,A,B,1,0,15,5,6,2,3.0,3.4,2.4,3.2,3.5,2.5")
         # Elo starts A far below the others, so it rates A lower than the market does.
         start = {"newcomer": 1500, "teams": {"A": 1100, "B": 1500, "C": 1500, "D": 1500}}
-        out = value.score_league(_rows("\n".join(lines)), _rows("E0,12/09/2026,15:00,A,C,,,,,,,3.0,3.4,2.4,3.2,3.5,2.6"), "Test", MODEL, start)
+        out = value.score_league(_rows("\n".join(lines)), _rows("E0,12/09/2026,15:00,A,C,,,,,,,3.0,3.4,2.4,3.2,3.5,2.6"), "Test", MODEL_ALL, start)
         # The sixth match is the first with five matches behind each side; A out-shot everyone but lost.
         picks = [h for h in out["history"] if h["h"] == "A" and h["a"] == "B"]
         self.assertTrue(picks and all(h["side"] == "1" for h in picks))
@@ -79,7 +83,7 @@ class ValueModelTest(unittest.TestCase):
         self.assertEqual(value.summary(out["history"], "C", since="2026-10-01")["n"], 0)
 
     def test_rule_r_reverses_the_xg_away_edge(self):
-        rules = MODEL["rules"]
+        rules = ALL_RULES
         avg = [2.2, 3.4, 3.3]
         ha = [0.30, 0.31, 0.39]  # away edge 0.39 * 3.3 - 1 = 28.7%
         self.assertEqual([(k["rule"], k["side"]) for k in value.marks(None, avg, rules, None, ha)], [("R", "1")])
@@ -89,7 +93,7 @@ class ValueModelTest(unittest.TestCase):
 
     def test_rule_r_in_the_record_is_paid_at_the_average_with_xg_fair_odds(self):
         rows = _rows("E0,01/08/2026,15:00,A,B,2,0,8,8,3,3,2.2,3.4,3.3,2.4,3.6,3.5")
-        out = value.score_league(rows, [], "Test", MODEL, None, {("A", "B"): [0.30, 0.31, 0.39]})
+        out = value.score_league(rows, [], "Test", MODEL_ALL, None, {("A", "B"): [0.30, 0.31, 0.39]})
         (h,) = [h for h in out["history"] if h["rule"] == "R"]
         self.assertEqual((h["side"], h["price"], h["won"], h["fair"]), ("1", 2.2, True, round(1 / 0.30, 3)))
         self.assertAlmostEqual(h["profit"], 1.2)
@@ -97,7 +101,7 @@ class ValueModelTest(unittest.TestCase):
     def test_season_download_has_every_priced_match(self):
         rows = _rows("E0,01/08/2026,15:00,A,B,2,0,8,8,3,3,2.2,3.4,3.3,2.4,3.6,3.5\nE0,01/08/2026,17:30,C,D,1,1,8,8,3,3,2.0,3.4,3.9,2.1,3.6,4.1")
         ha = {("A", "B"): [0.30, 0.31, 0.39, 0.25, 0.30, 0.45, 0.52], ("C", "D"): [0.5, 0.3, 0.2]}
-        out = value.score_league(rows, _rows("E0,08/08/2026,15:00,B,C,,,,,,,2.5,3.3,2.9,2.6,3.4,3.0"), "Test", MODEL, None, ha)
+        out = value.score_league(rows, _rows("E0,08/08/2026,15:00,B,C,,,,,,,2.5,3.3,2.9,2.6,3.4,3.0"), "Test", MODEL_ALL, None, ha)
         cols = value.SEASON_COLS
         got = {(r[cols.index("h")], r[cols.index("a")]): dict(zip(cols, r)) for r in out["season"]}
         self.assertEqual(set(got), {("A", "B"), ("C", "D"), ("B", "C")})  # the unmarked draw and the next match too

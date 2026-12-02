@@ -8,11 +8,11 @@ where z are four standardised inputs from each side's last league matches
 (shots on target, shots, goals, form). The three chances are then scaled to
 add up to 1.
 
-Rules are listed in the model file and marked at the end of each row. Rule C:
-edge ≥ 5% against the average price, average price 2.50–5.00, and our own Elo
-rating (elofootball.com's method, replayed from league results) gives that side
-no more than the market does. Edge = our chance × average price − 1. Only
-home and away wins are bet.
+Rules are listed in the model file and marked at the end of each row. Rule A
+(the only one on the page): the away underdog at an average price of at least
+3.00, when that price is at least 5% above our main fair odds (the xG model
+without home advantage, as on the Fair odds page) and those fair odds are at
+most 5.00. Retired rules stay in the model file under retired_rules.
 
 Every finished match this season is scored the same way, from the matches
 before it and the price collected before kickoff, so the page measures every
