@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "timestamp": "2026-12-02T08:40:21Z",
+  "timestamp": "2026-12-02T09:01:44Z",
   "season": "2026/27",
   "gameweek": 12,
   "no_new_round": true,
@@ -8,10 +8,10 @@
   "data_dates": {
     "catalogue_commit": "44e4ef4a61f9528d5c0a36c799506d5c0db5b5f1",
     "catalogue_exported_at": "2026-12-02T07:35:38",
-    "fpl_fetched_at": "2026-12-02T08:39:11Z",
-    "history_fetched_at": "2026-12-02T08:39:28Z",
-    "europe_fetched_at": "2026-12-02T08:39:34Z",
-    "generated_at": "2026-12-02T08:39:49Z"
+    "fpl_fetched_at": "2026-12-02T09:00:43Z",
+    "history_fetched_at": "2026-12-02T09:00:59Z",
+    "europe_fetched_at": "2026-12-02T09:01:07Z",
+    "generated_at": "2026-12-02T09:01:19Z"
   },
   "checks": [
     {
@@ -72,7 +72,7 @@
     {
       "name": "Sources were refreshed, or the pause is explained",
       "pass": true,
-      "detail": "pl-catalogue moved to a new commit 44e4ef4a. Premier League fixtures were downloaded again. European fixtures were downloaded again. Historical results: 16 files. GW13 in progress (1 of 10 matches played) – the page will update once the round is complete."
+      "detail": "GW13 in progress (1 of 10 matches played) – the page will update once the round is complete. Premier League fixtures were downloaded again. European fixtures were downloaded again. Historical results: 16 files."
     },
     {
       "name": "Official scores match the match file",
