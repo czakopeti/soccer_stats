@@ -56,6 +56,22 @@ def _value(cfg: dict, data: dict, fetch_first: bool) -> None:
                 print(f"The previous value page could not be written either: {exc2}")
 
 
+def _fair_odds_file(data: dict) -> None:
+    """Every match of the season as the fair-odds pages show it, for the Excel download on odds.html."""
+    from plx import fair_export
+
+    try:
+        lj, vj = ROOT / "data" / "leagues.json", ROOT / "data" / "value.json"
+        leagues = json.loads(lj.read_text(encoding="utf-8")) if lj.exists() else None
+        book = (json.loads(vj.read_text(encoding="utf-8")).get("book") or {}) if vj.exists() else {}
+        out = fair_export.build(data, leagues, book.get("Premier League"))
+        (ROOT / "site").mkdir(exist_ok=True)
+        (ROOT / "site" / "fair_odds_season.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+        print(f"Fair odds download: {len(out['rows'])} matches.")
+    except Exception as exc:  # noqa: BLE001 - the pages still stand without the download
+        print(f"The fair odds download was not written: {exc}")
+
+
 def _bookmaker_prices_on_pages(data: dict, leagues: dict | None, book: dict) -> None:
     """Put the bookmakers' average prices on the Premier League and fair-odds pages, next to our odds."""
     try:
@@ -123,6 +139,7 @@ def main() -> int:
         print(f"Verification passed. Snapshot {snap.relative_to(ROOT)}.")
         _other_leagues(cfg, data, fetch_first=not args.skip_fetch)
         _value(cfg, data, fetch_first=not args.skip_fetch)
+        _fair_odds_file(data)
         return 0
     except Exception as exc:  # noqa: BLE001 - the weekly job must say what broke, in plain language
         report = {
