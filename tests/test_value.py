@@ -94,6 +94,20 @@ class ValueModelTest(unittest.TestCase):
         self.assertEqual((h["side"], h["price"], h["won"], h["fair"]), ("1", 2.2, True, round(1 / 0.30, 3)))
         self.assertAlmostEqual(h["profit"], 1.2)
 
+    def test_season_download_has_every_priced_match(self):
+        rows = _rows("E0,01/08/2026,15:00,A,B,2,0,8,8,3,3,2.2,3.4,3.3,2.4,3.6,3.5\nE0,01/08/2026,17:30,C,D,1,1,8,8,3,3,2.0,3.4,3.9,2.1,3.6,4.1")
+        ha = {("A", "B"): [0.30, 0.31, 0.39, 0.25, 0.30, 0.45, 0.52], ("C", "D"): [0.5, 0.3, 0.2]}
+        out = value.score_league(rows, _rows("E0,08/08/2026,15:00,B,C,,,,,,,2.5,3.3,2.9,2.6,3.4,3.0"), "Test", MODEL, None, ha)
+        cols = value.SEASON_COLS
+        got = {(r[cols.index("h")], r[cols.index("a")]): dict(zip(cols, r)) for r in out["season"]}
+        self.assertEqual(set(got), {("A", "B"), ("C", "D"), ("B", "C")})  # the unmarked draw and the next match too
+        ab = got[("A", "B")]
+        self.assertEqual((ab["ha"], ab["nh"], ab["o25"], ab["marks"], ab["hs"], ab["as"]), ([0.3, 0.31, 0.39], [0.25, 0.3, 0.45], 0.52, "R·1", 2, 0))
+        self.assertEqual((got[("C", "D")]["nh"], got[("C", "D")]["marks"]), (None, ""))
+        self.assertIsNone(got[("B", "C")]["hs"])
+        # Rule R still sees only the home-advantage chances.
+        self.assertEqual([h["rule"] for h in out["history"]], ["R"])
+
     def test_bookmaker_prices_are_keyed_by_our_names(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:

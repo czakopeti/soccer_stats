@@ -196,6 +196,20 @@ class Elo:
         self.r[a] -= d
 
 
+SEASON_COLS = ["lg", "t", "h", "a", "avg", "best", "ha", "nh", "o25", "p", "elo", "x", "marks", "hs", "as"]
+
+
+def season_row(label: str, t: datetime, h: str, a: str, avg: list, best: list, full: list | None, p: list | None,
+               e: list | None, x: dict | None, mk: list[dict], hs=None, as_=None) -> list:
+    """One match for the season download, in SEASON_COLS order: prices, our chances, the inputs, the result."""
+    r4 = lambda v: [round(z, 4) if z is not None else None for z in v] if v else None  # noqa: E731
+    return [label, _iso(t), h, a, avg, [b if b and b > 1 else None for b in best],
+            r4(full[:3]) if full else None, r4(full[3:6]) if full and len(full) >= 6 and None not in full[3:6] else None,
+            round(full[6], 4) if full and len(full) >= 7 and full[6] is not None else None,
+            r4(p), r4(e), {k: round(v, 3) for k, v in x.items()} if x else None,
+            " ".join(f"{k['rule']}·{k['side']}" for k in mk), hs, as_]
+
+
 def score_league(season_rows: list[dict], fixtures: list[dict], label: str, model: dict, elo_start: dict | None = None,
                  ha: dict | None = None) -> dict:
     """Past matches scored from the matches before them; next matches from all played so far."""
@@ -211,6 +225,7 @@ def score_league(season_rows: list[dict], fixtures: list[dict], label: str, mode
         rows.append((t, r))
     rows.sort(key=lambda x: x[0])
     history = []
+    season = []
     i = 0
     while i < len(rows):
         # Matches at the same kickoff time see only earlier ones.
@@ -226,12 +241,15 @@ def score_league(season_rows: list[dict], fixtures: list[dict], label: str, mode
                 continue
             x = form.inputs(h, a, model["min_matches"])
             p = chances(avg, x, model) if x is not None else None
-            hp = (ha or {}).get((h, a))
-            mk = marks(p, avg, rules, elo_chances(elo.diff(h, a), model) if elo else None, hp)
-            if not mk:
-                continue
+            full = (ha or {}).get((h, a))
+            hp = full[:3] if full else None
+            e = elo_chances(elo.diff(h, a), model) if elo else None
+            mk = marks(p, avg, rules, e, hp)
             hg, ag = _num(r.get("FTHG")), _num(r.get("FTAG"))
             if hg is None or ag is None:
+                continue
+            season.append(season_row(label, t, h, a, avg, best, full, p, e, x, mk, int(hg), int(ag)))
+            if not mk:
                 continue
             res = "1" if hg > ag else "X" if hg == ag else "2"
             for k in mk:
@@ -258,7 +276,8 @@ def score_league(season_rows: list[dict], fixtures: list[dict], label: str, mode
         best = [_num(r.get(k)) for k in ("MaxH", "MaxD", "MaxA")]
         row = {"lg": label, "t": _iso(t), "h": h, "a": a, "avg": avg if all(v and v > 1 for v in avg) else None, "best": best}
         x = form.inputs(h, a, model["min_matches"]) if row["avg"] else None
-        hp = (ha or {}).get((h, a))
+        full = (ha or {}).get((h, a))
+        hp = full[:3] if full else None
         if hp:
             row["ha"] = [round(v, 4) for v in hp]
         if row["avg"]:
@@ -270,9 +289,10 @@ def score_league(season_rows: list[dict], fixtures: list[dict], label: str, mode
             if e:
                 row["elo"] = [round(v, 4) for v in e]
             row["marks"] = marks(p, row["avg"], rules, e, hp)
+            season.append(season_row(label, t, h, a, row["avg"], best, full, p, e, x, row["marks"]))
         upcoming.append(row)
     upcoming.sort(key=lambda m: m["t"])
-    return {"label": label, "history": history, "upcoming": upcoming}
+    return {"label": label, "history": history, "upcoming": upcoming, "season": season}
 
 
 def _keyed_by_fd(ours: dict, played: list[dict], fd_path: Path, names: dict | None = None, div: str = "") -> tuple[dict, str]:
@@ -291,7 +311,8 @@ def _keyed_by_fd(ours: dict, played: list[dict], fd_path: Path, names: dict | No
 
 def home_advantage_chances(pl_data: dict | None, leagues: dict | None, src: Path, model: dict,
                            names: dict | None = None) -> tuple[dict, list[str]]:
-    """Per division: football-data (home, away) -> [home, draw, away] from our xG model with home advantage.
+    """Per division: football-data (home, away) -> [home, draw, away] from our xG model with home advantage,
+    then [home, draw, away, over 2.5] from the same model without it (the main fair odds on the pages).
 
     Played matches use the prediction made before their round, upcoming ones the latest ratings,
     exactly as the fair-odds pages show them.
@@ -313,15 +334,25 @@ def home_advantage_chances(pl_data: dict | None, leagues: dict | None, src: Path
                 cache[upto] = ratings(pl_data["matches"], teams, pl_data["prior"], upto, c["ratings"], c["ratings"]["goal_level_prior"], hg)
             return cache[upto]
 
+        cache0: dict[int, dict] = {}
+
+        def rt0(upto: int) -> dict:
+            """The tested model, without home advantage: the main odds on the Premier League page."""
+            if upto not in cache0:
+                cache0[upto] = ratings(pl_data["matches"], teams, pl_data["prior"], upto, c["ratings"], c["ratings"]["goal_level_prior"])
+            return cache0[upto]
+
+        def both(h: str, a: str, upto: int) -> list[float]:
+            q, z = predict(h, a, rt(upto), rho, mg), predict(h, a, rt0(upto), rho, mg)
+            return [q["pw"], q["pd"], q["pl"], z["pw"], z["pd"], z["pl"], z["o25"]]
+
         ours, played = {}, []
         for m in pl_data["matches"]:
-            q = predict(m["h"], m["a"], rt(int(m["gw"]) - 1), rho, mg)
-            ours[(m["h"], m["a"])] = [q["pw"], q["pd"], q["pl"]]
+            ours[(m["h"], m["a"])] = both(m["h"], m["a"], int(m["gw"]) - 1)
             played.append({"h": m["h"], "a": m["a"], "dt": m["date"] + " 00:00:00", "hs": m["hs"], "as": m["as"]})
         for f in pl_data["fx"]:
             if (f[1], f[2]) not in ours:
-                q = predict(f[1], f[2], rt(int(pl_data["gw"])), rho, mg)
-                ours[(f[1], f[2])] = [q["pw"], q["pd"], q["pl"]]
+                ours[(f[1], f[2])] = both(f[1], f[2], int(pl_data["gw"]))
         div = labels.get("Premier League")
         if div:
             out[div], why = _keyed_by_fd(ours, played, src / f"{div}.csv", names, div)
@@ -336,7 +367,7 @@ def home_advantage_chances(pl_data: dict | None, leagues: dict | None, src: Path
             for m in rd["matches"]:
                 if m.get("hw") is None:
                     continue
-                ours[(m["h"], m["a"])] = [m["hw"], m["hd"], m["hl"]]
+                ours[(m["h"], m["a"])] = [m["hw"], m["hd"], m["hl"], m.get("pw"), m.get("pd"), m.get("pl"), m.get("o25")]
                 if m.get("hs") is not None:
                     played.append({"h": m["h"], "a": m["a"], "dt": m["dt"], "hs": m["hs"], "as": m["as"]})
         if ours:
@@ -417,6 +448,9 @@ def build(root: Path, cfg: dict, season_label: str, start_year: int, fetch_first
         "history": history,
         "summary": {r: {"test": summary(history, r, tracking[r]), "season": summary(history, r)} for r in model["rules"]},
         "book": book,
+        # Every match of the season with prices, for the Excel download (written next to the page, not into it).
+        "season_cols": SEASON_COLS,
+        "season_rows": sorted((r for L in leagues for r in L["season"]), key=lambda r: (r[1], r[0], r[2])),
     }
 
 
@@ -445,7 +479,10 @@ def write_page(root: Path, data: dict, site: Path) -> Path:
     web = root / "web"
     css = (web / "style.css").read_text(encoding="utf-8")
     js = (web / "value.js").read_text(encoding="utf-8")
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
+    rows = {k: data[k] for k in ("season_cols", "season_rows") if k in data}
+    page = {k: v for k, v in data.items() if k not in rows}
+    page["season_file"] = "value_season.json" if rows else None
+    payload = json.dumps(page, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Value picks</title>
@@ -458,4 +495,6 @@ def write_page(root: Path, data: dict, site: Path) -> Path:
     site.mkdir(parents=True, exist_ok=True)
     path = site / "value.html"
     path.write_text(html, encoding="utf-8")
+    if rows:
+        (site / "value_season.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     return path
