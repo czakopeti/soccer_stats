@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "timestamp": "2026-12-03T10:01:32Z",
+  "timestamp": "2026-12-05T08:03:09Z",
   "season": "2026/27",
-  "gameweek": 12,
-  "no_new_round": true,
-  "summary": "GW13 in progress (9 of 10 matches played) – the page will update once the round is complete. Fixtures were checked again and the site was refreshed. This is not an error.",
+  "gameweek": 13,
+  "no_new_round": false,
+  "summary": "2026/27 through gameweek 13 passed every check (130 matches, 380 fixtures).",
   "data_dates": {
-    "catalogue_commit": "44e4ef4a61f9528d5c0a36c799506d5c0db5b5f1",
-    "catalogue_exported_at": "2026-12-02T07:35:38",
-    "fpl_fetched_at": "2026-12-03T10:00:16Z",
-    "history_fetched_at": "2026-12-03T10:00:36Z",
-    "europe_fetched_at": "2026-12-03T10:00:58Z",
-    "generated_at": "2026-12-03T10:01:08Z"
+    "catalogue_commit": "24c9a41bef546a5bc6b4bd40f90a2f702e57caa0",
+    "catalogue_exported_at": "2026-12-04T18:36:09",
+    "fpl_fetched_at": "2026-12-05T08:02:11Z",
+    "history_fetched_at": "2026-12-05T08:02:29Z",
+    "europe_fetched_at": "2026-12-05T08:02:33Z",
+    "generated_at": "2026-12-05T08:02:43Z"
   },
   "checks": [
     {
@@ -27,12 +27,12 @@
     {
       "name": "Finished matches have a score, xG and shots",
       "pass": true,
-      "detail": "All finished matches in this file have a score, xG and at least one shot. 40 of them have no shot list yet and use football-data.co.uk match xG and shot counts instead."
+      "detail": "All finished matches in this file have a score, xG and at least one shot. 50 of them have no shot list yet and use football-data.co.uk match xG and shot counts instead."
     },
     {
       "name": "Matches without shots use football-data xG only while pl-catalogue has none",
       "pass": true,
-      "detail": "40 matches (Chelsea vs Man Utd, Bournemouth vs Leeds, Brentford vs Nott'm Forest, Coventry City vs Sunderland, Hull City vs Ipswich Town, Man City vs Brighton, Spurs vs Crystal Palace, Aston Villa vs Fulham, Liverpool vs Arsenal, Newcastle vs Everton) use football-data.co.uk xG times 1.1208, the ratio measured on 80 matches both sources have. They go back to catalogue shots on the first build after pl-catalogue publishes them."
+      "detail": "50 matches (Chelsea vs Man Utd, Bournemouth vs Leeds, Brentford vs Nott'm Forest, Coventry City vs Sunderland, Hull City vs Ipswich Town, Man City vs Brighton, Spurs vs Crystal Palace, Aston Villa vs Fulham, Liverpool vs Arsenal, Newcastle vs Everton) use football-data.co.uk xG times 1.1208, the ratio measured on 80 matches both sources have. They go back to catalogue shots on the first build after pl-catalogue publishes them."
     },
     {
       "name": "Shot xG adds up to the match xG",
@@ -67,12 +67,12 @@
     {
       "name": "Gameweek did not go backwards",
       "pass": true,
-      "detail": "Was gameweek 12, now 12."
+      "detail": "Was gameweek 12, now 13."
     },
     {
       "name": "Sources were refreshed, or the pause is explained",
       "pass": true,
-      "detail": "GW13 in progress (9 of 10 matches played) – the page will update once the round is complete. Premier League fixtures were downloaded again. European fixtures were downloaded again. Historical results: 16 files."
+      "detail": "pl-catalogue moved to a new commit 24c9a41b. Premier League fixtures were downloaded again. European fixtures were downloaded again. Historical results: 16 files."
     },
     {
       "name": "Official scores match the match file",
@@ -117,7 +117,7 @@
     {
       "name": "The status line matches the fixtures",
       "pass": true,
-      "detail": "GW13 in progress (9 of 10 matches played) – the page will update once the round is complete. Fixtures were checked again and the site was refreshed. This is not an error."
+      "detail": "2026/27 through gameweek 13 passed every check (130 matches, 380 fixtures)."
     }
   ],
   "fixture_changes": [],
