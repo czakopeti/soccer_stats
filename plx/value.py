@@ -136,7 +136,7 @@ def elo_chances(d: float, model: dict) -> list[float]:
 
 
 def marks(p: list[float] | None, avg: list[float], rules: dict, elo: list[float] | None = None,
-          ha: list[float] | None = None, nh: list[float] | None = None) -> list[dict]:
+          ha: list[float] | None = None, nh: list[float] | None = None, table: tuple | None = None) -> list[dict]:
     """Picks on the home (1) or away (2) side.
 
     p: the shots-and-form chances (None when a side has too few matches).
@@ -152,6 +152,13 @@ def marks(p: list[float] | None, avg: list[float], rules: dict, elo: list[float]
             edge = ha[2] * avg[2] - 1
             if edge >= r["min_away_edge"] and avg[0] < r["max_home_odds"]:
                 out.append({"rule": name, "side": "1", "edge": round(edge, 4)})
+        elif r.get("kind") == "table_fav" and table is not None and avg[0] != avg[2]:
+            (hp_, hn), (ap_, an) = table
+            if min(hn, an) >= r["min_games"]:
+                fav = 0 if avg[0] < avg[2] else 2
+                gap = (ap_ - hp_) if fav == 0 else (hp_ - ap_)  # underdog's points per game minus the favourite's
+                if gap >= r["min_ppg_gap"] - 1e-9:
+                    out.append({"rule": name, "side": "1" if fav == 0 else "2", "edge": round(gap, 3)})
         elif r.get("kind") == "away_dog" and nh is not None and nh[2] > 0:
             fo = round(1 / nh[2], 2)
             value = avg[2] / fo - 1
@@ -162,7 +169,7 @@ def marks(p: list[float] | None, avg: list[float], rules: dict, elo: list[float]
     for i, side in ((0, "1"), (2, "2")):
         edge = p[i] * avg[i] - 1
         for name, r in rules.items():
-            if r.get("kind") in ("reverse", "away_dog"):
+            if r.get("kind") in ("reverse", "away_dog", "table_fav"):
                 continue
             if edge < r["min_edge"]:
                 continue
@@ -230,6 +237,12 @@ def score_league(season_rows: list[dict], fixtures: list[dict], label: str, mode
     rows.sort(key=lambda x: x[0])
     history = []
     season = []
+    pts: dict[str, list[int]] = {}  # team -> [points, league games] this season, from the matches before
+
+    def table(h: str, a: str) -> tuple:
+        ph, pa = pts.get(h, [0, 0]), pts.get(a, [0, 0])
+        return ((ph[0] / ph[1] if ph[1] else 0.0, ph[1]), (pa[0] / pa[1] if pa[1] else 0.0, pa[1]))
+
     i = 0
     while i < len(rows):
         # Matches at the same kickoff time see only earlier ones.
@@ -249,7 +262,7 @@ def score_league(season_rows: list[dict], fixtures: list[dict], label: str, mode
             hp = full[:3] if full else None
             e = elo_chances(elo.diff(h, a), model) if elo else None
             nh = full[3:6] if full and len(full) >= 6 and None not in full[3:6] else None
-            mk = marks(p, avg, rules, e, hp, nh)
+            mk = marks(p, avg, rules, e, hp, nh, table(h, a))
             hg, ag = _num(r.get("FTHG")), _num(r.get("FTAG"))
             if hg is None or ag is None:
                 continue
@@ -261,13 +274,19 @@ def score_league(season_rows: list[dict], fixtures: list[dict], label: str, mode
                 idx = 0 if k["side"] == "1" else 2
                 price = avg[idx] if rules[k["rule"]]["paid_at"] == "average" else (best[idx] or avg[idx])
                 kind = rules[k["rule"]].get("kind")
-                ours = hp if kind == "reverse" else nh if kind == "away_dog" else p
+                ours = hp if kind == "reverse" else nh if kind == "away_dog" else market(avg) if kind == "table_fav" else p
                 history.append({"lg": label, "t": _iso(t), "h": h, "a": a, "rule": k["rule"], "side": k["side"],
                                 "edge": k["edge"], "fair": round(1 / ours[idx], 3), "price": price, "avg": avg[idx],
                                 "hs": int(hg), "as": int(ag), "won": res == k["side"],
                                 "profit": round(price - 1, 3) if res == k["side"] else -1.0})
         for _t, r in batch:
             form.add(r)
+            hg, ag = _num(r.get("FTHG")), _num(r.get("FTAG"))
+            if hg is not None and ag is not None:
+                for tm, gf, ga in ((r["HomeTeam"].strip(), hg, ag), (r["AwayTeam"].strip(), ag, hg)):
+                    v = pts.setdefault(tm, [0, 0])
+                    v[0] += 3 if gf > ga else 1 if gf == ga else 0
+                    v[1] += 1
             if elo:
                 elo.add(r)
         i = j
@@ -297,7 +316,9 @@ def score_league(season_rows: list[dict], fixtures: list[dict], label: str, mode
                 row["edge"] = [round(p[0] * row["avg"][0] - 1, 4), round(p[2] * row["avg"][2] - 1, 4)]
             if e:
                 row["elo"] = [round(v, 4) for v in e]
-            row["marks"] = marks(p, row["avg"], rules, e, hp, nh)
+            tb = table(h, a)
+            row["ppg"] = [round(tb[0][0], 2), tb[0][1], round(tb[1][0], 2), tb[1][1]]
+            row["marks"] = marks(p, row["avg"], rules, e, hp, nh, tb)
             season.append(season_row(label, t, h, a, row["avg"], best, full, p, e, x, row["marks"]))
         upcoming.append(row)
     upcoming.sort(key=lambda m: m["t"])
