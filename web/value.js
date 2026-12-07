@@ -13,7 +13,7 @@ const save = () => { try { localStorage.setItem("plx-value2", JSON.stringify({ o
 const when = (t) => new Date(t).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const dayOf = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 const R = D.rules;
-const ruleText = (r) => r.kind === "reverse" || r.kind === "away_dog" ? esc(r.what) + " Measured at the average price." : `Edge at least ${Math.round(r.min_edge * 100)}%${r.min_odds ? `, average price ${o2(r.min_odds)}–${o2(r.max_odds)}` : ""}${r.elo_not_higher ? ", and our Elo rating gives that side no more than the bookmakers do" : ""}. Measured at the ${r.paid_at === "best" ? "best price on offer" : "average price"}.`;
+const ruleText = (r) => r.kind === "reverse" || r.kind === "away_dog" || r.kind === "table_fav" ? esc(r.what) + " Measured at the average price." : `Edge at least ${Math.round(r.min_edge * 100)}%${r.min_odds ? `, average price ${o2(r.min_odds)}–${o2(r.max_odds)}` : ""}${r.elo_not_higher ? ", and our Elo rating gives that side no more than the bookmakers do" : ""}. Measured at the ${r.paid_at === "best" ? "best price on offer" : "average price"}.`;
 const KEYS = Object.keys(R);
 const mark = (m) => (m.marks || []).map((k) => `<span style="display:inline-block;padding:1px 7px;border-radius:6px;background:var(--gold);color:var(--bg);font-weight:700;margin-left:4px">${k.rule} · ${k.side}</span>`).join("");
 /* ---------- Excel download: every priced match of the season, and every pick ---------- */
@@ -103,7 +103,7 @@ function render() {
   app.innerHTML = `
   <section class="sec" style="padding-top:18px"><span class="kicker">PL X-ray · ${esc(D.season)}</span>
     <h2 style="font-family:var(--f-display);font-weight:900;font-size:clamp(34px,8vw,64px);line-height:.95;text-transform:uppercase;margin-top:6px">Value picks</h2>
-    <p class="note" style="margin-top:8px">One rule, A: back the away underdog when the bookmakers' average price beats our main fair odds from the Fair odds page (the xG model without home advantage). Value is the average away price ÷ our fair odds − 1. The rule was picked on this season's results, so the record from 2 December is the real test. <a href="index.html" style="color:var(--ink)">Premier League</a> · <a href="odds.html" style="color:var(--ink)">Fair odds</a></p>
+    <p class="note" style="margin-top:8px">One rule, P: back the bookmakers' favourite when it is behind its opponent on points per game in the league table (by 0.2 or more, both sides with 5+ league games). The market leans too much on the table; the favourite is still the better side. The rule was picked on the last two seasons, so the record from 8 December is the real test. <a href="index.html" style="color:var(--ink)">Premier League</a> · <a href="odds.html" style="color:var(--ink)">Fair odds</a></p>
     ${D.season_file ? `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px">${xlBtn()}<span class="note">All five leagues from the first round: bookmaker prices, our odds, the rules' marks and results, plus every pick.</span></div>` : ""}</section>
   <section class="sec"><h3 class="kicker">${KEYS.length === 1 ? "The rule" : "The rules"}</h3>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
@@ -115,16 +115,15 @@ function render() {
       <p class="note" style="margin-top:6px">From ${dayOf((D.tracking || {})[k] || D.tracking_from)}, the real test: ${line(D.summary[k].test)}.</p>
       <p class="note" style="margin-top:6px">This season so far: ${line(D.summary[k].season)}.</p></div>`).join("")}
     </div>
-    <p class="note">A season of a few dozen bets can easily end in the red even if the rule works; judge it over hundreds. Your bookmaker's price can differ from the average: the pick still holds if your away price is at least 3.00 and at least our fair away odds × 1.05.</p></section>
+    <p class="note">A season of a few dozen bets can easily end in the red even if the rule works; judge it over hundreds. Your bookmaker's price can differ from the average; the rule does not depend on the price, but a lower price means less profit.</p></section>
   <section class="sec"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 class="kicker" style="margin:0">Next matches</h3>
     <span class="note">${nMarked} marked of ${D.upcoming.length}</span>
     <label class="note" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="only" ${S.only ? "checked" : ""}> Only marked</label></div>
-    <div class="panel"><div class="tw"><table class="probs"><thead><tr><th class="l">Match</th><th>Average 1 · X · 2</th><th>Our fair odds 1 · X · 2</th><th>Value on 2</th><th>Mark</th></tr></thead><tbody>
+    <div class="panel"><div class="tw"><table class="probs"><thead><tr><th class="l">Match</th><th>Average 1 · X · 2</th><th>Points per game home · away</th><th>Mark</th></tr></thead><tbody>
     ${up.map((m) => `<tr${m.marks && m.marks.length ? ' style="background:var(--panel2)"' : ""}><td class="l"><span class="note" style="display:block">${esc(m.lg)} · ${esc(when(m.t))}</span><b>${esc(m.h)}</b> – <b>${esc(m.a)}</b></td>
-      <td class="mono">${m.avg ? m.avg.map(o2).join(" · ") : "–"}</td><td class="mono">${m.nh ? m.nh.map(fair).join(" · ") : "–"}</td>
-      <td class="mono">${m.nh && m.avg ? pct(m.avg[2] / (Math.round(100 / m.nh[2]) / 100) - 1) : "–"}</td><td class="mono" style="white-space:nowrap">${mark(m)}</td></tr>`).join("") || `<tr><td class="l" colspan="5">${D.upcoming.length ? "No match is marked." : "Prices for the next matches are not out yet. They usually appear on Tuesday for midweek games and on Friday for the weekend."}</td></tr>`}
+      <td class="mono">${m.avg ? m.avg.map(o2).join(" · ") : "–"}</td><td class="mono">${m.ppg ? `${m.ppg[0].toFixed(2)} (${m.ppg[1]}) · ${m.ppg[2].toFixed(2)} (${m.ppg[3]})` : "–"}</td><td class="mono" style="white-space:nowrap">${mark(m)}</td></tr>`).join("") || `<tr><td class="l" colspan="4">${D.upcoming.length ? "No match is marked." : "Prices for the next matches are not out yet. They usually appear on Tuesday for midweek games and on Friday for the weekend."}</td></tr>`}
     </tbody></table></div></div>
-    <p class="note">Mark: A · 2 = rule A backs the away win. It needs all four: the away price above the home price, the away price at least 3.00, our fair away odds at most 5.00, and value at least 5%. Our fair odds are the main ones on the Premier League and Fair odds pages, without home advantage.</p></section>
+    <p class="note">Mark: P · 1 or P · 2 = rule P backs that side, the favourite, to win. Points per game are from this season's league games before the match (games played in brackets).</p></section>
   <section class="sec"><h3 class="kicker">Every pick so far</h3>
     ${hist.length ? `<div class="panel"><div class="tw"><table class="probs"><thead><tr><th class="l">Match</th><th>Pick</th><th>Our odds</th><th>Price</th><th>Result</th><th>Profit</th><th>Running</th></tr></thead><tbody>
     ${hist.map((h) => `<tr><td class="l"><span class="note" style="display:block">${esc(h.lg)} · ${esc(when(h.t))}${h.t.slice(0, 10) >= ((D.tracking || {})[h.rule] || D.tracking_from) ? " · test" : ""}</span><b>${esc(h.h)}</b> – <b>${esc(h.a)}</b></td>
