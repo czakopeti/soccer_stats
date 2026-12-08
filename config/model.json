@@ -128,15 +128,25 @@
     "MissedShots": "M",
     "BlockedShot": "B",
     "ShotOnPost": "P",
-    "OwnGoal": "O"
+    "OwnGoal": "O",
+    "shot": "U"
   },
   "shot_situations": {
     "OpenPlay": "open play",
     "FromCorner": "corner",
     "SetPiece": "set piece",
     "DirectFreekick": "free kick",
-    "Penalty": "penalty"
+    "Penalty": "penalty",
+    "regular": "open play",
+    "assisted": "open play",
+    "fast-break": "open play",
+    "corner": "corner",
+    "set-piece": "set piece",
+    "throw-in-set-piece": "set piece",
+    "free-kick": "free kick",
+    "penalty": "penalty"
   },
+  "shot_labels_why": "From gameweek 9 the catalogue takes its shots from Sofascore, which names each situation in its own words and gives no outcome: the result is just 'shot'. Those shots keep their xG and situation; their outcome is U (unknown), so they never count as goals.",
   "set_piece_situations": ["corner", "set piece", "free kick"],
   "opta_team_metrics": [
     "possession_pos_perc",
