@@ -2,19 +2,9 @@
   "season": "2026/27",
   "gameweek": 14,
   "fpl_finished_gameweek": 14,
-  "no_new_round": false,
+  "no_new_round": true,
   "change_note": null,
-  "fixture_changes": [
-    {
-      "kind": "rescheduled",
-      "id": 137,
-      "gameweek": 14,
-      "home": "Man Utd",
-      "away": "Coventry City",
-      "was": "2026-12-05T15:00:00Z",
-      "now": "2026-12-05T16:35:00Z"
-    }
-  ],
+  "fixture_changes": [],
   "unscheduled": [],
   "score_disagreements": [],
   "kickoff_disagreements": [],
@@ -265,22 +255,22 @@
     "folder": "2026-27"
   },
   "fetch": {
-    "fetched_at": "2026-12-08T05:42:12Z",
+    "fetched_at": "2026-12-08T12:22:01Z",
     "season_start_year": 2026,
     "catalogue": {
       "commit": "8c04ba12c3e84af3123340a2ba23a31fea32193f",
       "committed_at": "2026-12-07T11:19:21+01:00",
-      "fetched_at": "2026-12-08T05:41:19Z",
+      "fetched_at": "2026-12-08T12:21:34Z",
       "repo": "https://github.com/oladeeayo/pl-catalogue.git"
     },
     "fpl": {
-      "fetched_at": "2026-12-08T05:41:22Z",
+      "fetched_at": "2026-12-08T12:21:35Z",
       "events": 38,
       "fixtures": 380,
-      "bootstrap_bytes": 1987568
+      "bootstrap_bytes": 1987707
     },
     "history": {
-      "fetched_at": "2026-12-08T05:41:47Z",
+      "fetched_at": "2026-12-08T12:21:52Z",
       "files": [
         "E0_2526.csv",
         "E1_2526.csv",
@@ -311,12 +301,12 @@
       ]
     },
     "europe": {
-      "fetched_at": "2026-12-08T05:42:11Z",
+      "fetched_at": "2026-12-08T12:22:00Z",
       "events": 70,
       "espn_clubs": 20
     },
     "current_season": {
-      "fetched_at": "2026-12-08T05:42:12Z",
+      "fetched_at": "2026-12-08T12:22:01Z",
       "file": "E0.csv",
       "season_code": "2627",
       "bytes": 68536
