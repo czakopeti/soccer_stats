@@ -186,7 +186,8 @@ def verify(root: Path, data: dict, meta: dict, previous: dict | None, browser: b
         if abs(hx - m["xh"]) > tol or abs(ax - m["xa"]) > tol:
             xg_bad.append(f"{m['h']} {m['hs']}-{m['as']} {m['a']}: shots {hx:.2f}-{ax:.2f} vs match {m['xh']}-{m['xa']}")
         gh, ga = _shot_goals(shots, m["h"])
-        if (gh, ga) != (m["hs"], m["as"]):
+        # Shots with an unknown outcome (U) cannot be checked against the score.
+        if (gh, ga) != (m["hs"], m["as"]) and not any(s[10] == "U" for s in shots):
             goal_bad.append(f"{m['h']} {m['hs']}-{m['as']} {m['a']}: shots imply {gh}-{ga}")
     _check(
         checks,
