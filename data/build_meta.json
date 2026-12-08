@@ -1,10 +1,20 @@
 {
   "season": "2026/27",
-  "gameweek": 13,
-  "fpl_finished_gameweek": 13,
+  "gameweek": 14,
+  "fpl_finished_gameweek": 14,
   "no_new_round": false,
   "change_note": null,
-  "fixture_changes": [],
+  "fixture_changes": [
+    {
+      "kind": "rescheduled",
+      "id": 137,
+      "gameweek": 14,
+      "home": "Man Utd",
+      "away": "Coventry City",
+      "was": "2026-12-05T15:00:00Z",
+      "now": "2026-12-05T16:35:00Z"
+    }
+  ],
   "unscheduled": [],
   "score_disagreements": [],
   "kickoff_disagreements": [],
@@ -14,265 +24,91 @@
     "used": [
       {
         "home": "Chelsea",
-        "away": "Man Utd",
-        "gameweek": 9
-      },
-      {
-        "home": "Bournemouth",
-        "away": "Leeds",
-        "gameweek": 9
-      },
-      {
-        "home": "Brentford",
-        "away": "Nott'm Forest",
-        "gameweek": 9
-      },
-      {
-        "home": "Coventry City",
-        "away": "Sunderland",
-        "gameweek": 9
-      },
-      {
-        "home": "Hull City",
-        "away": "Ipswich Town",
-        "gameweek": 9
-      },
-      {
-        "home": "Man City",
-        "away": "Brighton",
-        "gameweek": 9
-      },
-      {
-        "home": "Spurs",
-        "away": "Crystal Palace",
-        "gameweek": 9
+        "away": "Liverpool",
+        "gameweek": 14
       },
       {
         "home": "Aston Villa",
-        "away": "Fulham",
-        "gameweek": 9
+        "away": "Crystal Palace",
+        "gameweek": 14
       },
       {
-        "home": "Liverpool",
-        "away": "Arsenal",
-        "gameweek": 9
-      },
-      {
-        "home": "Newcastle",
-        "away": "Everton",
-        "gameweek": 9
-      },
-      {
-        "home": "Everton",
-        "away": "Coventry City",
-        "gameweek": 10
+        "home": "Bournemouth",
+        "away": "Hull City",
+        "gameweek": 14
       },
       {
         "home": "Leeds",
-        "away": "Spurs",
-        "gameweek": 10
-      },
-      {
-        "home": "Arsenal",
-        "away": "Hull City",
-        "gameweek": 10
-      },
-      {
-        "home": "Fulham",
-        "away": "Newcastle",
-        "gameweek": 10
-      },
-      {
-        "home": "Nott'm Forest",
-        "away": "Man City",
-        "gameweek": 10
-      },
-      {
-        "home": "Brighton",
-        "away": "Brentford",
-        "gameweek": 10
-      },
-      {
-        "home": "Crystal Palace",
-        "away": "Liverpool",
-        "gameweek": 10
-      },
-      {
-        "home": "Ipswich Town",
-        "away": "Bournemouth",
-        "gameweek": 10
-      },
-      {
-        "home": "Sunderland",
-        "away": "Chelsea",
-        "gameweek": 10
+        "away": "Ipswich Town",
+        "gameweek": 14
       },
       {
         "home": "Man Utd",
-        "away": "Aston Villa",
-        "gameweek": 10
+        "away": "Coventry City",
+        "gameweek": 14
       },
       {
-        "home": "Man City",
-        "away": "Fulham",
-        "gameweek": 11
-      },
-      {
-        "home": "Aston Villa",
-        "away": "Sunderland",
-        "gameweek": 11
-      },
-      {
-        "home": "Bournemouth",
-        "away": "Nott'm Forest",
-        "gameweek": 11
-      },
-      {
-        "home": "Chelsea",
-        "away": "Leeds",
-        "gameweek": 11
-      },
-      {
-        "home": "Coventry City",
-        "away": "Crystal Palace",
-        "gameweek": 11
-      },
-      {
-        "home": "Spurs",
-        "away": "Ipswich Town",
-        "gameweek": 11
-      },
-      {
-        "home": "Newcastle",
-        "away": "Arsenal",
-        "gameweek": 11
-      },
-      {
-        "home": "Hull City",
+        "home": "Nott'm Forest",
         "away": "Brighton",
-        "gameweek": 11
-      },
-      {
-        "home": "Liverpool",
-        "away": "Man Utd",
-        "gameweek": 11
+        "gameweek": 14
       },
       {
         "home": "Brentford",
-        "away": "Everton",
-        "gameweek": 11
-      },
-      {
-        "home": "Nott'm Forest",
-        "away": "Chelsea",
-        "gameweek": 12
-      },
-      {
-        "home": "Leeds",
-        "away": "Coventry City",
-        "gameweek": 12
-      },
-      {
-        "home": "Man Utd",
-        "away": "Brentford",
-        "gameweek": 12
-      },
-      {
-        "home": "Ipswich Town",
-        "away": "Aston Villa",
-        "gameweek": 12
+        "away": "Man City",
+        "gameweek": 14
       },
       {
         "home": "Everton",
-        "away": "Liverpool",
-        "gameweek": 12
-      },
-      {
-        "home": "Brighton",
-        "away": "Newcastle",
-        "gameweek": 12
-      },
-      {
-        "home": "Crystal Palace",
-        "away": "Hull City",
-        "gameweek": 12
-      },
-      {
-        "home": "Fulham",
-        "away": "Bournemouth",
-        "gameweek": 12
-      },
-      {
-        "home": "Sunderland",
-        "away": "Spurs",
-        "gameweek": 12
-      },
-      {
-        "home": "Arsenal",
-        "away": "Man City",
-        "gameweek": 12
-      },
-      {
-        "home": "Coventry City",
-        "away": "Ipswich Town",
-        "gameweek": 13
-      },
-      {
-        "home": "Chelsea",
-        "away": "Crystal Palace",
-        "gameweek": 13
-      },
-      {
-        "home": "Hull City",
-        "away": "Nott'm Forest",
-        "gameweek": 13
-      },
-      {
-        "home": "Liverpool",
-        "away": "Sunderland",
-        "gameweek": 13
-      },
-      {
-        "home": "Man City",
-        "away": "Leeds",
-        "gameweek": 13
-      },
-      {
-        "home": "Aston Villa",
-        "away": "Everton",
-        "gameweek": 13
-      },
-      {
-        "home": "Bournemouth",
-        "away": "Brighton",
-        "gameweek": 13
-      },
-      {
-        "home": "Brentford",
-        "away": "Arsenal",
-        "gameweek": 13
+        "away": "Fulham",
+        "gameweek": 14
       },
       {
         "home": "Newcastle",
-        "away": "Man Utd",
-        "gameweek": 13
+        "away": "Sunderland",
+        "gameweek": 14
       },
       {
         "home": "Spurs",
-        "away": "Fulham",
-        "gameweek": 13
+        "away": "Arsenal",
+        "gameweek": 14
       }
     ],
-    "scale": 1.1208,
-    "overlap": 80,
+    "scale": 1.0736,
+    "overlap": 130,
     "unmatched": [],
     "skipped": []
   },
-  "unmapped_shots": 14,
-  "shots_without_xg": [],
-  "shots": 2192,
-  "matches": 130,
-  "players": 464,
+  "unmapped_shots": 20,
+  "shots_without_xg": [
+    {
+      "minute": 30.0,
+      "player": "Milenković",
+      "result": "shot"
+    },
+    {
+      "minute": 64.0,
+      "player": "Suzuki",
+      "result": "shot"
+    },
+    {
+      "minute": 46.0,
+      "player": "Davis",
+      "result": "shot"
+    },
+    {
+      "minute": 85.0,
+      "player": "McNeil",
+      "result": "shot"
+    },
+    {
+      "minute": 25.0,
+      "player": "Frimpong",
+      "result": "shot"
+    }
+  ],
+  "shots": 3585,
+  "matches": 140,
+  "players": 466,
   "missing_opta_metrics": [],
   "europe": {
     "fixtures": 72,
@@ -423,28 +259,28 @@
     "Sunderland": -0.335
   },
   "catalogue": {
-    "commit": "24c9a41bef546a5bc6b4bd40f90a2f702e57caa0",
-    "committed_at": "2026-12-04T18:36:15Z",
-    "exported_at": "2026-12-04T18:36:09",
+    "commit": "8c04ba12c3e84af3123340a2ba23a31fea32193f",
+    "committed_at": "2026-12-07T11:19:21+01:00",
+    "exported_at": "2026-12-07T11:16:48",
     "folder": "2026-27"
   },
   "fetch": {
-    "fetched_at": "2026-12-05T08:02:34Z",
+    "fetched_at": "2026-12-08T05:42:12Z",
     "season_start_year": 2026,
     "catalogue": {
-      "commit": "24c9a41bef546a5bc6b4bd40f90a2f702e57caa0",
-      "committed_at": "2026-12-04T18:36:15Z",
-      "fetched_at": "2026-12-05T08:02:10Z",
+      "commit": "8c04ba12c3e84af3123340a2ba23a31fea32193f",
+      "committed_at": "2026-12-07T11:19:21+01:00",
+      "fetched_at": "2026-12-08T05:41:19Z",
       "repo": "https://github.com/oladeeayo/pl-catalogue.git"
     },
     "fpl": {
-      "fetched_at": "2026-12-05T08:02:11Z",
+      "fetched_at": "2026-12-08T05:41:22Z",
       "events": 38,
       "fixtures": 380,
-      "bootstrap_bytes": 1982326
+      "bootstrap_bytes": 1987568
     },
     "history": {
-      "fetched_at": "2026-12-05T08:02:29Z",
+      "fetched_at": "2026-12-08T05:41:47Z",
       "files": [
         "E0_2526.csv",
         "E1_2526.csv",
@@ -475,15 +311,15 @@
       ]
     },
     "europe": {
-      "fetched_at": "2026-12-05T08:02:33Z",
+      "fetched_at": "2026-12-08T05:42:11Z",
       "events": 70,
       "espn_clubs": 20
     },
     "current_season": {
-      "fetched_at": "2026-12-05T08:02:34Z",
+      "fetched_at": "2026-12-08T05:42:12Z",
       "file": "E0.csv",
       "season_code": "2627",
-      "bytes": 63712
+      "bytes": 68536
     }
   },
   "teams": 20,

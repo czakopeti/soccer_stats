@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "timestamp": "2026-12-05T08:03:09Z",
+  "timestamp": "2026-12-08T05:42:52Z",
   "season": "2026/27",
-  "gameweek": 13,
+  "gameweek": 14,
   "no_new_round": false,
-  "summary": "2026/27 through gameweek 13 passed every check (130 matches, 380 fixtures).",
+  "summary": "2026/27 through gameweek 14 passed every check (140 matches, 380 fixtures).",
   "data_dates": {
-    "catalogue_commit": "24c9a41bef546a5bc6b4bd40f90a2f702e57caa0",
-    "catalogue_exported_at": "2026-12-04T18:36:09",
-    "fpl_fetched_at": "2026-12-05T08:02:11Z",
-    "history_fetched_at": "2026-12-05T08:02:29Z",
-    "europe_fetched_at": "2026-12-05T08:02:33Z",
-    "generated_at": "2026-12-05T08:02:43Z"
+    "catalogue_commit": "8c04ba12c3e84af3123340a2ba23a31fea32193f",
+    "catalogue_exported_at": "2026-12-07T11:16:48",
+    "fpl_fetched_at": "2026-12-08T05:41:22Z",
+    "history_fetched_at": "2026-12-08T05:41:47Z",
+    "europe_fetched_at": "2026-12-08T05:42:11Z",
+    "generated_at": "2026-12-08T05:42:23Z"
   },
   "checks": [
     {
@@ -27,12 +27,12 @@
     {
       "name": "Finished matches have a score, xG and shots",
       "pass": true,
-      "detail": "All finished matches in this file have a score, xG and at least one shot. 50 of them have no shot list yet and use football-data.co.uk match xG and shot counts instead."
+      "detail": "All finished matches in this file have a score, xG and at least one shot. 10 of them have no shot list yet and use football-data.co.uk match xG and shot counts instead."
     },
     {
       "name": "Matches without shots use football-data xG only while pl-catalogue has none",
       "pass": true,
-      "detail": "50 matches (Chelsea vs Man Utd, Bournemouth vs Leeds, Brentford vs Nott'm Forest, Coventry City vs Sunderland, Hull City vs Ipswich Town, Man City vs Brighton, Spurs vs Crystal Palace, Aston Villa vs Fulham, Liverpool vs Arsenal, Newcastle vs Everton) use football-data.co.uk xG times 1.1208, the ratio measured on 80 matches both sources have. They go back to catalogue shots on the first build after pl-catalogue publishes them."
+      "detail": "10 matches (Chelsea vs Liverpool, Aston Villa vs Crystal Palace, Bournemouth vs Hull City, Leeds vs Ipswich Town, Man Utd vs Coventry City, Nott'm Forest vs Brighton, Brentford vs Man City, Everton vs Fulham, Newcastle vs Sunderland, Spurs vs Arsenal) use football-data.co.uk xG times 1.0736, the ratio measured on 130 matches both sources have. They go back to catalogue shots on the first build after pl-catalogue publishes them."
     },
     {
       "name": "Shot xG adds up to the match xG",
@@ -52,7 +52,7 @@
     {
       "name": "Shots link to a player",
       "pass": true,
-      "detail": "14 of 2192 shots have no player id (0.6%). Limit 2%."
+      "detail": "20 of 3585 shots have no player id (0.6%). Limit 2%."
     },
     {
       "name": "No empty values in the required fields",
@@ -67,12 +67,12 @@
     {
       "name": "Gameweek did not go backwards",
       "pass": true,
-      "detail": "Was gameweek 12, now 13."
+      "detail": "Was gameweek 13, now 14."
     },
     {
       "name": "Sources were refreshed, or the pause is explained",
       "pass": true,
-      "detail": "pl-catalogue moved to a new commit 24c9a41b. Premier League fixtures were downloaded again. European fixtures were downloaded again. Historical results: 16 files."
+      "detail": "pl-catalogue moved to a new commit 8c04ba12. Premier League fixtures were downloaded again. European fixtures were downloaded again. Historical results: 16 files."
     },
     {
       "name": "Official scores match the match file",
@@ -82,7 +82,7 @@
     {
       "name": "Fixture changes are recorded",
       "pass": true,
-      "detail": "No kickoff or gameweek changes since the previous build."
+      "detail": "1 change(s) since the previous build."
     },
     {
       "name": "Bookmaker prices are not in the data",
@@ -117,10 +117,20 @@
     {
       "name": "The status line matches the fixtures",
       "pass": true,
-      "detail": "2026/27 through gameweek 13 passed every check (130 matches, 380 fixtures)."
+      "detail": "2026/27 through gameweek 14 passed every check (140 matches, 380 fixtures)."
     }
   ],
-  "fixture_changes": [],
+  "fixture_changes": [
+    {
+      "kind": "rescheduled",
+      "id": 137,
+      "gameweek": 14,
+      "home": "Man Utd",
+      "away": "Coventry City",
+      "was": "2026-12-05T15:00:00Z",
+      "now": "2026-12-05T16:35:00Z"
+    }
+  ],
   "europe": {
     "fixtures": 72,
     "teams": [
