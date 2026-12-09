@@ -11,64 +11,13 @@
   "gameweek_disagreements": [],
   "finished_missing_shots": [],
   "xg_fallback": {
-    "used": [
-      {
-        "home": "Chelsea",
-        "away": "Liverpool",
-        "gameweek": 14
-      },
-      {
-        "home": "Aston Villa",
-        "away": "Crystal Palace",
-        "gameweek": 14
-      },
-      {
-        "home": "Bournemouth",
-        "away": "Hull City",
-        "gameweek": 14
-      },
-      {
-        "home": "Leeds",
-        "away": "Ipswich Town",
-        "gameweek": 14
-      },
-      {
-        "home": "Man Utd",
-        "away": "Coventry City",
-        "gameweek": 14
-      },
-      {
-        "home": "Nott'm Forest",
-        "away": "Brighton",
-        "gameweek": 14
-      },
-      {
-        "home": "Brentford",
-        "away": "Man City",
-        "gameweek": 14
-      },
-      {
-        "home": "Everton",
-        "away": "Fulham",
-        "gameweek": 14
-      },
-      {
-        "home": "Newcastle",
-        "away": "Sunderland",
-        "gameweek": 14
-      },
-      {
-        "home": "Spurs",
-        "away": "Arsenal",
-        "gameweek": 14
-      }
-    ],
-    "scale": 1.0736,
-    "overlap": 130,
+    "used": [],
+    "scale": null,
+    "overlap": 0,
     "unmatched": [],
     "skipped": []
   },
-  "unmapped_shots": 20,
+  "unmapped_shots": 24,
   "shots_without_xg": [
     {
       "minute": 30.0,
@@ -96,7 +45,7 @@
       "result": "shot"
     }
   ],
-  "shots": 3585,
+  "shots": 3868,
   "matches": 140,
   "players": 466,
   "missing_opta_metrics": [],
@@ -249,28 +198,28 @@
     "Sunderland": -0.335
   },
   "catalogue": {
-    "commit": "8c04ba12c3e84af3123340a2ba23a31fea32193f",
-    "committed_at": "2026-12-07T11:19:21+01:00",
-    "exported_at": "2026-12-07T11:16:48",
+    "commit": "1c95dec1f0ef1ae26eda73478001e94fc73c1157",
+    "committed_at": "2026-12-08T21:46:14Z",
+    "exported_at": "2026-12-08T21:46:06",
     "folder": "2026-27"
   },
   "fetch": {
-    "fetched_at": "2026-12-08T12:22:01Z",
+    "fetched_at": "2026-12-09T12:23:52Z",
     "season_start_year": 2026,
     "catalogue": {
-      "commit": "8c04ba12c3e84af3123340a2ba23a31fea32193f",
-      "committed_at": "2026-12-07T11:19:21+01:00",
-      "fetched_at": "2026-12-08T12:21:34Z",
+      "commit": "1c95dec1f0ef1ae26eda73478001e94fc73c1157",
+      "committed_at": "2026-12-08T21:46:14Z",
+      "fetched_at": "2026-12-09T12:23:03Z",
       "repo": "https://github.com/oladeeayo/pl-catalogue.git"
     },
     "fpl": {
-      "fetched_at": "2026-12-08T12:21:35Z",
+      "fetched_at": "2026-12-09T12:23:05Z",
       "events": 38,
       "fixtures": 380,
-      "bootstrap_bytes": 1987707
+      "bootstrap_bytes": 1987461
     },
     "history": {
-      "fetched_at": "2026-12-08T12:21:52Z",
+      "fetched_at": "2026-12-09T12:23:26Z",
       "files": [
         "E0_2526.csv",
         "E1_2526.csv",
@@ -301,12 +250,12 @@
       ]
     },
     "europe": {
-      "fetched_at": "2026-12-08T12:22:00Z",
+      "fetched_at": "2026-12-09T12:23:50Z",
       "events": 70,
       "espn_clubs": 20
     },
     "current_season": {
-      "fetched_at": "2026-12-08T12:22:01Z",
+      "fetched_at": "2026-12-09T12:23:52Z",
       "file": "E0.csv",
       "season_code": "2627",
       "bytes": 68536

@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "timestamp": "2026-12-08T12:22:53Z",
+  "timestamp": "2026-12-09T12:24:39Z",
   "season": "2026/27",
   "gameweek": 14,
   "no_new_round": true,
   "summary": "GW15 starts 12 Dec 2026, 15:00 Europe/London (15:00 UTC) – no new results yet. Fixtures were checked again and the site was refreshed. This is not an error.",
   "data_dates": {
-    "catalogue_commit": "8c04ba12c3e84af3123340a2ba23a31fea32193f",
-    "catalogue_exported_at": "2026-12-07T11:16:48",
-    "fpl_fetched_at": "2026-12-08T12:21:35Z",
-    "history_fetched_at": "2026-12-08T12:21:52Z",
-    "europe_fetched_at": "2026-12-08T12:22:00Z",
-    "generated_at": "2026-12-08T12:22:15Z"
+    "catalogue_commit": "1c95dec1f0ef1ae26eda73478001e94fc73c1157",
+    "catalogue_exported_at": "2026-12-08T21:46:06",
+    "fpl_fetched_at": "2026-12-09T12:23:05Z",
+    "history_fetched_at": "2026-12-09T12:23:26Z",
+    "europe_fetched_at": "2026-12-09T12:23:50Z",
+    "generated_at": "2026-12-09T12:24:03Z"
   },
   "checks": [
     {
@@ -27,12 +27,12 @@
     {
       "name": "Finished matches have a score, xG and shots",
       "pass": true,
-      "detail": "All finished matches in this file have a score, xG and at least one shot. 10 of them have no shot list yet and use football-data.co.uk match xG and shot counts instead."
+      "detail": "All finished matches in this file have a score, xG and at least one shot."
     },
     {
       "name": "Matches without shots use football-data xG only while pl-catalogue has none",
       "pass": true,
-      "detail": "10 matches (Chelsea vs Liverpool, Aston Villa vs Crystal Palace, Bournemouth vs Hull City, Leeds vs Ipswich Town, Man Utd vs Coventry City, Nott'm Forest vs Brighton, Brentford vs Man City, Everton vs Fulham, Newcastle vs Sunderland, Spurs vs Arsenal) use football-data.co.uk xG times 1.0736, the ratio measured on 130 matches both sources have. They go back to catalogue shots on the first build after pl-catalogue publishes them."
+      "detail": "No match needed it: every finished match has catalogue shots."
     },
     {
       "name": "Shot xG adds up to the match xG",
@@ -52,7 +52,7 @@
     {
       "name": "Shots link to a player",
       "pass": true,
-      "detail": "20 of 3585 shots have no player id (0.6%). Limit 2%."
+      "detail": "24 of 3868 shots have no player id (0.6%). Limit 2%."
     },
     {
       "name": "No empty values in the required fields",
@@ -72,7 +72,7 @@
     {
       "name": "Sources were refreshed, or the pause is explained",
       "pass": true,
-      "detail": "GW15 starts 12 Dec 2026, 15:00 Europe/London (15:00 UTC) – no new results yet. Premier League fixtures were downloaded again. European fixtures were downloaded again. Historical results: 16 files."
+      "detail": "pl-catalogue moved to a new commit 1c95dec1. Premier League fixtures were downloaded again. European fixtures were downloaded again. Historical results: 16 files. GW15 starts 12 Dec 2026, 15:00 Europe/London (15:00 UTC) – no new results yet."
     },
     {
       "name": "Official scores match the match file",
