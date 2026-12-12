@@ -198,28 +198,28 @@
     "Sunderland": -0.335
   },
   "catalogue": {
-    "commit": "1c95dec1f0ef1ae26eda73478001e94fc73c1157",
-    "committed_at": "2026-12-08T21:46:14Z",
-    "exported_at": "2026-12-08T21:46:06",
+    "commit": "7427e6b18b800db8bca75b1ba0e2c3d2241f357e",
+    "committed_at": "2026-12-12T03:00:51Z",
+    "exported_at": "2026-12-12T03:00:46",
     "folder": "2026-27"
   },
   "fetch": {
-    "fetched_at": "2026-12-11T12:22:00Z",
+    "fetched_at": "2026-12-12T14:28:57Z",
     "season_start_year": 2026,
     "catalogue": {
-      "commit": "1c95dec1f0ef1ae26eda73478001e94fc73c1157",
-      "committed_at": "2026-12-08T21:46:14Z",
-      "fetched_at": "2026-12-11T12:21:34Z",
+      "commit": "7427e6b18b800db8bca75b1ba0e2c3d2241f357e",
+      "committed_at": "2026-12-12T03:00:51Z",
+      "fetched_at": "2026-12-12T14:28:31Z",
       "repo": "https://github.com/oladeeayo/pl-catalogue.git"
     },
     "fpl": {
-      "fetched_at": "2026-12-11T12:21:34Z",
+      "fetched_at": "2026-12-12T14:28:32Z",
       "events": 38,
       "fixtures": 380,
-      "bootstrap_bytes": 1987995
+      "bootstrap_bytes": 1977143
     },
     "history": {
-      "fetched_at": "2026-12-11T12:21:50Z",
+      "fetched_at": "2026-12-12T14:28:49Z",
       "files": [
         "E0_2526.csv",
         "E1_2526.csv",
@@ -250,12 +250,12 @@
       ]
     },
     "europe": {
-      "fetched_at": "2026-12-11T12:21:59Z",
+      "fetched_at": "2026-12-12T14:28:56Z",
       "events": 70,
       "espn_clubs": 20
     },
     "current_season": {
-      "fetched_at": "2026-12-11T12:22:00Z",
+      "fetched_at": "2026-12-12T14:28:57Z",
       "file": "E0.csv",
       "season_code": "2627",
       "bytes": 68536
