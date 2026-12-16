@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "timestamp": "2026-12-16T12:02:36Z",
+  "timestamp": "2026-12-16T18:47:11Z",
   "season": "2026/27",
   "gameweek": 15,
-  "no_new_round": false,
-  "summary": "2026/27 through gameweek 15 passed every check (150 matches, 380 fixtures).",
+  "no_new_round": true,
+  "summary": "GW16 starts 19 Dec 2026, 12:30 Europe/London (12:30 UTC) – no new results yet. Fixtures were checked again and the site was refreshed. This is not an error.",
   "data_dates": {
     "catalogue_commit": "c0e0d30419524951be9def0db83aff950bd7cdad",
     "catalogue_exported_at": "2026-12-16T11:39:33",
-    "fpl_fetched_at": "2026-12-16T12:01:29Z",
-    "history_fetched_at": "2026-12-16T12:01:52Z",
-    "europe_fetched_at": "2026-12-16T12:01:56Z",
-    "generated_at": "2026-12-16T12:02:07Z"
+    "fpl_fetched_at": "2026-12-16T18:45:35Z",
+    "history_fetched_at": "2026-12-16T18:45:56Z",
+    "europe_fetched_at": "2026-12-16T18:46:20Z",
+    "generated_at": "2026-12-16T18:46:33Z"
   },
   "checks": [
     {
@@ -67,12 +67,12 @@
     {
       "name": "Gameweek did not go backwards",
       "pass": true,
-      "detail": "Was gameweek 14, now 15."
+      "detail": "Was gameweek 15, now 15."
     },
     {
       "name": "Sources were refreshed, or the pause is explained",
       "pass": true,
-      "detail": "pl-catalogue moved to a new commit c0e0d304. Premier League fixtures were downloaded again. European fixtures were downloaded again. Historical results: 16 files."
+      "detail": "GW16 starts 19 Dec 2026, 12:30 Europe/London (12:30 UTC) – no new results yet. Premier League fixtures were downloaded again. European fixtures were downloaded again. Historical results: 16 files."
     },
     {
       "name": "Official scores match the match file",
@@ -117,7 +117,7 @@
     {
       "name": "The status line matches the fixtures",
       "pass": true,
-      "detail": "2026/27 through gameweek 15 passed every check (150 matches, 380 fixtures)."
+      "detail": "GW16 starts 19 Dec 2026, 12:30 Europe/London (12:30 UTC) – no new results yet. Fixtures were checked again and the site was refreshed. This is not an error."
     }
   ],
   "fixture_changes": [],

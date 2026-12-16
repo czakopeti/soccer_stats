@@ -2,7 +2,7 @@
   "season": "2026/27",
   "gameweek": 15,
   "fpl_finished_gameweek": 15,
-  "no_new_round": false,
+  "no_new_round": true,
   "change_note": null,
   "fixture_changes": [],
   "unscheduled": [],
@@ -219,22 +219,22 @@
     "folder": "2026-27"
   },
   "fetch": {
-    "fetched_at": "2026-12-16T12:01:58Z",
+    "fetched_at": "2026-12-16T18:46:22Z",
     "season_start_year": 2026,
     "catalogue": {
       "commit": "c0e0d30419524951be9def0db83aff950bd7cdad",
       "committed_at": "2026-12-16T11:42:42+01:00",
-      "fetched_at": "2026-12-16T12:01:29Z",
+      "fetched_at": "2026-12-16T18:45:34Z",
       "repo": "https://github.com/oladeeayo/pl-catalogue.git"
     },
     "fpl": {
-      "fetched_at": "2026-12-16T12:01:29Z",
+      "fetched_at": "2026-12-16T18:45:35Z",
       "events": 38,
       "fixtures": 380,
-      "bootstrap_bytes": 1999846
+      "bootstrap_bytes": 1999888
     },
     "history": {
-      "fetched_at": "2026-12-16T12:01:52Z",
+      "fetched_at": "2026-12-16T18:45:56Z",
       "files": [
         "E0_2526.csv",
         "E1_2526.csv",
@@ -265,12 +265,12 @@
       ]
     },
     "europe": {
-      "fetched_at": "2026-12-16T12:01:56Z",
+      "fetched_at": "2026-12-16T18:46:20Z",
       "events": 70,
       "espn_clubs": 20
     },
     "current_season": {
-      "fetched_at": "2026-12-16T12:01:58Z",
+      "fetched_at": "2026-12-16T18:46:22Z",
       "file": "E0.csv",
       "season_code": "2627",
       "bytes": 73404
