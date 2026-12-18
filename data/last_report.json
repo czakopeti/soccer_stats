@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "timestamp": "2026-12-16T18:47:11Z",
+  "timestamp": "2026-12-18T12:22:54Z",
   "season": "2026/27",
   "gameweek": 15,
   "no_new_round": true,
@@ -8,10 +8,10 @@
   "data_dates": {
     "catalogue_commit": "c0e0d30419524951be9def0db83aff950bd7cdad",
     "catalogue_exported_at": "2026-12-16T11:39:33",
-    "fpl_fetched_at": "2026-12-16T18:45:35Z",
-    "history_fetched_at": "2026-12-16T18:45:56Z",
-    "europe_fetched_at": "2026-12-16T18:46:20Z",
-    "generated_at": "2026-12-16T18:46:33Z"
+    "fpl_fetched_at": "2026-12-18T12:21:45Z",
+    "history_fetched_at": "2026-12-18T12:22:01Z",
+    "europe_fetched_at": "2026-12-18T12:22:11Z",
+    "generated_at": "2026-12-18T12:22:22Z"
   },
   "checks": [
     {
