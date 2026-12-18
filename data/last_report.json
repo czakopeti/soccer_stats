@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "timestamp": "2026-12-18T12:22:54Z",
+  "timestamp": "2026-12-18T17:32:53Z",
   "season": "2026/27",
   "gameweek": 15,
   "no_new_round": true,
   "summary": "GW16 starts 19 Dec 2026, 12:30 Europe/London (12:30 UTC) – no new results yet. Fixtures were checked again and the site was refreshed. This is not an error.",
   "data_dates": {
-    "catalogue_commit": "c0e0d30419524951be9def0db83aff950bd7cdad",
-    "catalogue_exported_at": "2026-12-16T11:39:33",
-    "fpl_fetched_at": "2026-12-18T12:21:45Z",
-    "history_fetched_at": "2026-12-18T12:22:01Z",
-    "europe_fetched_at": "2026-12-18T12:22:11Z",
-    "generated_at": "2026-12-18T12:22:22Z"
+    "catalogue_commit": "a6deed14ea462758389fd09210eb25e1ef798c8d",
+    "catalogue_exported_at": "2026-12-18T16:02:03",
+    "fpl_fetched_at": "2026-12-18T17:31:15Z",
+    "history_fetched_at": "2026-12-18T17:31:34Z",
+    "europe_fetched_at": "2026-12-18T17:31:57Z",
+    "generated_at": "2026-12-18T17:32:13Z"
   },
   "checks": [
     {
@@ -72,7 +72,7 @@
     {
       "name": "Sources were refreshed, or the pause is explained",
       "pass": true,
-      "detail": "GW16 starts 19 Dec 2026, 12:30 Europe/London (12:30 UTC) – no new results yet. Premier League fixtures were downloaded again. European fixtures were downloaded again. Historical results: 16 files."
+      "detail": "pl-catalogue moved to a new commit a6deed14. Premier League fixtures were downloaded again. European fixtures were downloaded again. Historical results: 16 files. GW16 starts 19 Dec 2026, 12:30 Europe/London (12:30 UTC) – no new results yet."
     },
     {
       "name": "Official scores match the match file",
